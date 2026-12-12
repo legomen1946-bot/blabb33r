@@ -1,0 +1,36 @@
+{
+  "name": "press-review",
+  "productName": "Press Review",
+  "version": "1.0.0",
+  "description": "Press review with indexed links to articles from major world newspapers",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/parser.test.js",
+    "pack": "electron-packager . \"Press Review\" --platform=win32 --arch=x64 --out=dist --overwrite --ignore=\"^/test|^/dist\"",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "build": {
+    "appId": "local.pressreview",
+    "productName": "Press Review",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "@electron/packager": "^18.3.6",
+    "electron-builder": "^25.1.8"
+  },
+  "author": "Press Review"
+}
